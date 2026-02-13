@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sai Krishivgars S | Creative Developer</title>
+    
+    <!-- Tailwind CSS (Styling) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP (High End Animations) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Three.js (3D Backgrounds) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+
+    
+</head>
+<body>
+    
+
+    <!-- CUSTOM CURSOR -->
+    <div id="cursor"></div>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="loader-text">INITIALIZING SYSTEM...</div>
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
+        </div>
+    </div>
+
+    <!-- 3D BACKGROUND -->
+    <div id="webgl-container"></div>
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 w-full z-50 flex justify-between items-center px-8 py-6 mix-blend-difference">
+        
+        <a href="#" class="text-2xl font-bold tracking-tighter hover-trigger" data-hover="SAI.DEV">
+            S<span class="text-[#00ff9d]">K</span>S.
+        </a>
+        <div class="hidden md:flex gap-8">
+            <a href="#about" class="hover-trigger text-sm font-bold tracking-widest hover:text-[#00ff9d] transition-colors">ABOUT</a>
+            <a href="#work" class="hover-trigger text-sm font-bold tracking-widest hover:text-[#00ff9d] transition-colors">WORK</a>
+            <a href="#skills" class="hover-trigger text-sm font-bold tracking-widest hover:text-[#00ff9d] transition-colors">SKILLS</a>
+            <a href="#contact" class="hover-trigger text-sm font-bold tracking-widest hover:text-[#00ff9d] transition-colors">CONTACT</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+     <!-- HERO CHAT PANEL (insert after your hero <h1> lines) -->
+
+<section class="h-screen hero-relative flex flex-col justify-center px-[5%] relative z-10">
+            <p class="text-[#00ff9d] font-mono mb-4 reveal-text">/// HELLO_WORLD</p>
+        <h1 class="text-6xl md:text-8xl lg:text-9xl font-bold leading-none mb-2" data-text="SAI">
+            <span class="glitch inline-block" data-text="SAI">SAI</span>
+        </h1>
+        <h1 class="text-6xl md:text-8xl lg:text-9xl font-bold leading-none mb-2" data-text="SAI">
+            <span class="glitch inline-block" data-text="KRISHIVGAR">KRISHIVGAR</span>
+        </h1>
+        <aside id="hero-chat" aria-hidden="false">
+  <div class="chat-card">
+    <div class="chat-meta">
+      <!-- replace placeholder src with your avatar if you want -->
+      <img src="sk.jpg" />
+      <div>
+        <div style="font-weight:700">Sai Krishivgar</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.55);margin-top:2px">Creative Dev · AI Architect</div>
+      </div>
+    </div>
+
+    <div class="chat-body space-y-3">
+      <div class="bubble from-me">I build apps because I love turning ideas into something people use every day.</div>
+      <div class="bubble from-them">My aim: merge clean backend systems with AI to make smarter, faster experiences.</div>
+      <div class="bubble from-me">I solve problems by designing simple flows and reliable code — every project teaches me something new.</div>
+    </div>
+
+    <div class="chat-footer">
+      <div class="text-xs">Available: Django · FastAPI · AI</div>
+      <div class="flex gap-2">
+        <button class="small-btn" onclick="location.hash='#work'">Projects</button>
+        <button class="small-btn" onclick="location.hash='#contact'">Contact</button>
+      </div>
+    </div>
+  </div>
+</aside>
+        
+        <div class="max-w-2xl reveal-text delay-200">
+            <p class="text-xl md:text-2xl text-gray-400 font-light leading-relaxed">
+                Full Stack Developer & <span class="text-white font-bold">AI Architect</span> based in Chennai.
+                Building digital experiences that blur the line between <span class="text-[#00ff9d]">art</span> and <span class="text-[#7000ff]">engineering</span>.
+            </p>
+        </div>
+        
+        <div class="mt-12 flex gap-6 reveal-text delay-400">
+            <a href="#work" class="hover-trigger btn-glow border border-[#00ff9d] text-[#00ff9d] px-8 py-4 font-bold tracking-widest uppercase text-sm">
+                View Projects
+            </a>
+            <a href="https://github.com/SAIKRISHIVGARS" target="_blank" class="hover-trigger flex items-center gap-3 text-white opacity-70 hover:opacity-100 transition-opacity">
+                <i class="fab fa-github text-xl"></i> GITHUB PROFILE
+            </a>
+        </div>
+
+        <div class="absolute bottom-10 right-10 flex flex-col items-end gap-2 font-mono text-xs text-gray-500 hidden md:flex">
+            <span>SCROLL TO EXPLORE</span>
+            <div class="w-[1px] h-24 bg-gray-800 relative overflow-hidden">
+                <div class="absolute top-0 w-full h-1/2 bg-[#00ff9d] animate-movedown"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT / EXPERIENCE SECTION -->
+    <section id="about" class="section-padding relative z-10 bg-black/50 backdrop-blur-sm">
+        <div class="container mx-auto">
+
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-20">
+                <div>
+                    <h2 class="text-4xl md:text-6xl font-bold mb-12">ENGINEERING <br><span class="text-[#7000ff]">INTELLIGENCE</span></h2>
+                    <p class="text-gray-400 text-lg mb-6 leading-relaxed">
+                        I am a B.E. CSE (AI & ML) student at <strong class="text-white">Chennai Institute of Technology</strong> with a CGPA of 7.54. My passion lies in fusing robust backend systems with intelligent AI models.
+                    </p>
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                        From building E-commerce platforms in Django to training Computer Vision models for real-world applications, I obsess over code quality and system architecture.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-4 font-mono text-sm">
+                        <div>
+                            <span class="block text-gray-500 mb-1">LOCATION</span>
+                            Chennai, India
+                        </div>
+                        <div>
+                            <span class="block text-gray-500 mb-1">AVAILABLE FOR</span>
+                            Django / REST Developer
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="space-y-8">
+                    <h3 class="text-2xl font-bold border-b border-gray-800 pb-4 mb-6">EXPERIENCE LOG (Internships)</h3>
+                    
+                    <!-- Exp Item 1 -->
+                    <div class="group hover-trigger">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h4 class="text-xl font-bold group-hover:text-[#00ff9d] transition-colors">Full Stack Developer</h4>
+                            <span class="text-xs font-mono text-gray-500">KAASHIV INFO TECH</span>
+                        </div>
+                        <p class="text-gray-400 text-sm">In-person internship focusing on enterprise web solutions.</p>
+                    </div>
+
+                    <!-- Exp Item 2 -->
+                    <div class="group hover-trigger">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h4 class="text-xl font-bold group-hover:text-[#00ff9d] transition-colors">FastAPI Developer</h4>
+                            <span class="text-xs font-mono text-gray-500">CODEALPHA</span>
+                        </div>
+                        <p class="text-gray-400 text-sm">Backend API development and optimization.</p>
+                    </div>
+
+                    <!-- Exp Item 3 -->
+                    <div class="group hover-trigger">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h4 class="text-xl font-bold group-hover:text-[#00ff9d] transition-colors">AIML Intern</h4>
+                            <span class="text-xs font-mono text-gray-500">GOOGLE (VIRTUAL)</span>
+                        </div>
+                        <p class="text-gray-400 text-sm">Explored advanced ML models and TensorFlow applications.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORK SECTION -->
+    <section id="work" class="section-padding relative z-10">
+        <div class="container mx-auto">
+            <div class="flex justify-between items-end mb-20">
+                <h2 class="text-4xl md:text-7xl font-bold">SELECTED <br> WORKS</h2>
+                <div class="hidden md:block text-right">
+                    <p class="font-mono text-[#00ff9d]">/// PROJECTS_ARCHIVE</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Project 1: ZUDORA AI -->
+                <article class="project-card p-8 rounded-2xl hover-trigger group">
+                    <div class="flex justify-between items-start mb-6">
+                        <i class="fas fa-brain text-4xl text-gray-600 project-icon transition-all duration-300"></i>
+                        <a href="https://github.com/Saikrishivgar/Zudora.git" target="_blank" class="text-xs font-mono border border-gray-700 px-3 py-1 rounded hover:bg-[#00ff9d] hover:text-black hover:border-[#00ff9d] transition-all">
+                            <i class="fab fa-github mr-1"></i> VIEW CODE
+                        </a>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 group-hover:text-[#00ff9d]">ZUDORA AI</h3>
+                    <p class="text-gray-400 text-sm mb-6 h-12">Intelligent college recommendation engine analyzing cutoffs, rankings, and location data.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tech-tag text-xs px-2 py-1 rounded">Python</span>
+                        <span class="tech-tag text-xs px-2 py-1 rounded">ML</span>
+                        <span class="tech-tag text-xs px-2 py-1 rounded">Pandas</span>
+                    </div>
+                </article>
+
+                <!-- Project 2: SITEcart -->
+                <article class="project-card p-8 rounded-2xl hover-trigger group">
+                    <div class="flex justify-between items-start mb-6">
+                        <i class="fas fa-shopping-cart text-4xl text-gray-600 project-icon transition-all duration-300"></i>
+                        <a href="https://github.com/Saikrishivgar/codealpha_task.git" target="_blank" class="text-xs font-mono border border-gray-700 px-3 py-1 rounded hover:bg-[#00ff9d] hover:text-black hover:border-[#00ff9d] transition-all">
+                            <i class="fab fa-github mr-1"></i> VIEW CODE
+                        </a>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 group-hover:text-[#00ff9d]">SITEcart</h3>
+                    <p class="text-gray-400 text-sm mb-6 h-12">Full-featured e-commerce platform with secure login and checkout systems.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tech-tag text-xs px-2 py-1 rounded">Django</span>
+                        <span class="tech-tag text-xs px-2 py-1 rounded">SQL</span>
+                        <span class="tech-tag text-xs px-2 py-1 rounded">HTML/CSS</span>
+                    </div>
+                </article>
+
+                <!-- Project 3: Omedia -->
+                <article class="project-card p-8 rounded-2xl hover-trigger group">
+                    <div class="flex justify-between items-start mb-6">
+                        <i class="fas fa-globe text-4xl text-gray-600 project-icon transition-all duration-300"></i>
+                        <a href="https://github.com/Saikrishivgar/codealpha_taskks.git" target="_blank" class="text-xs font-mono border border-gray-700 px-3 py-1 rounded hover:bg-[#00ff9d] hover:text-black hover:border-[#00ff9d] transition-all">
+                            <i class="fab fa-github mr-1"></i> VIEW CODE
+                        </a>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 group-hover:text-[#00ff9d]">Omedia</h3>
+                    <p class="text-gray-400 text-sm mb-6 h-12">Social media platform with posts, stories, and follow/unfollow mechanics.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tech-tag text-xs px-2 py-1 rounded">React</span>
+                        <span class="tech-tag text-xs px-2 py-1 rounded">Node.js</span>
+                        <span class="tech-tag text-xs px-2 py-1 rounded">MongoDB</span>
+                    </div>
+                </article>
+
+                <!-- Project 4: PATHGEN -->
+                <article class="project-card p-8 rounded-2xl hover-trigger group">
+                    <div class="flex justify-between items-start mb-6">
+                        <i class="fas fa-road text-4xl text-gray-600 project-icon transition-all duration-300"></i>
+                        <a href=" https://github.com/Saikrishivgar/pathgens.git" target="_blank" class="text-xs font-mono border border-gray-700 px-3 py-1 rounded hover:bg-[#00ff9d] hover:text-black hover:border-[#00ff9d] transition-all">
+                            <i class="fab fa-github mr-1"></i> VIEW CODE
+                        </a>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 group-hover:text-[#00ff9d]">PATHGEN</h3>
+                    <p class="text-gray-400 text-sm mb-6 h-12">Career guidance system generating personalized roadmaps via resume analysis.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tech-tag text-xs px-2 py-1 rounded">NLP</span>
+                        <span class="tech-tag text-xs px-2 py-1 rounded">AI</span>
+                        <span class="tech-tag text-xs px-2 py-1 rounded">Python</span>
+                    </div>
+                </article>
+
+                <!-- Project 5: CargoPE -->
+                <article class="project-card p-8 rounded-2xl hover-trigger group">
+                    <div class="flex justify-between items-start mb-6">
+                        <i class="fas fa-gamepad text-4xl text-gray-600 project-icon transition-all duration-300"></i>
+                        <a href="https://github.com/Saikrishivgar/cargoPE.git" target="_blank" class="text-xs font-mono border border-gray-700 px-3 py-1 rounded hover:bg-[#00ff9d] hover:text-black hover:border-[#00ff9d] transition-all">
+                            <i class="fab fa-github mr-1"></i> VIEW CODE
+                        </a>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 group-hover:text-[#00ff9d]">CargoPE</h3>
+                    <p class="text-gray-400 text-sm mb-6 h-12">Gamified financial transaction visualization for engaging UX.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tech-tag text-xs px-2 py-1 rounded">Gamification</span>
+                        <span class="tech-tag text-xs px-2 py-1 rounded">Finance</span>
+                        <span class="tech-tag text-xs px-2 py-1 rounded">UI/UX</span>
+                    </div>
+                </article>
+
+                 <!-- GitHub CTA -->
+                 <article class="project-card p-8 rounded-2xl hover-trigger group flex flex-col justify-center items-center text-center border-dashed border-gray-700">
+                    <i class="fab fa-github text-6xl mb-4 text-[#00ff9d]"></i>
+                    <h3 class="text-xl font-bold mb-2">More on GitHub</h3>
+                    <a href="https://github.com/SAIKRISHIVGARS" target="_blank" class="hover:text-[#00ff9d] underline decoration-[#00ff9d]">
+                        @SAIKRISHIVGARS
+                    </a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS MARQUEE -->
+ <section id="skills" class="py-20 border-y border-gray-900 bg-black relative z-10 overflow-hidden">
+  <div class="wrap" style="max-width:1200px;margin:0 auto;padding:0 20px;box-sizing:border-box;">
+    <div class="flex items-center gap-8 md:gap-12">
+      <!-- Marquee column (flex:1) -->
+      <div class="flex-1 overflow-hidden">
+        <!-- visually-hidden label for screen-readers -->
+        <span class="sr-only">Scrolling skills marquee</span>
+
+        <!-- marquee wrapper -->
+        <div class="relative">
+          <!-- duplicated content scrolls from right to left -->
+          <div id="marquee" class="whitespace-nowrap flex gap-8" style="animation: marqueeAnim 16s linear infinite;">
+            <span class="text-4xl md:text-6xl font-bold text-gray-800 uppercase">Python • React • Django • TensorFlow • MongoDB • AWS • Computer Vision • SQL •</span>
+            <span class="text-4xl md:text-6xl font-bold text-gray-800 uppercase">Python • React • Django • TensorFlow • MongoDB • AWS • Computer Vision • SQL •</span>
+          </div>
+          <!-- pause overlay on hover -->
+          <div id="marquee-overlay" style="position:absolute;inset:0;"></div>
+        </div>
+      </div>
+
+      <!-- Static skills panel (always visible) -->
+      <aside class="w-80 min-w-[220px] md:w-96 bg-[rgba(255,255,255,0.03)] border border-white/5 rounded-lg p-5">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-semibold text-white">Top Skills</h3>
+            <p class="text-sm text-gray-400 mt-1">Quick glance — no waiting.</p>
+          </div>
+
+          <!-- small icon -->
+          <div class="text-cyan-400" aria-hidden="true" style="font-weight:800;font-size:20px;">●</div>
+        </div>
+
+        <!-- visible list (first row) -->
+        <div class="mt-4 grid grid-cols-2 gap-2">
+          <span class="px-2 py-1 rounded bg-white/3 text-xs font-medium">Python</span>
+          <span class="px-2 py-1 rounded bg-white/3 text-xs font-medium">React</span>
+          <span class="px-2 py-1 rounded bg-white/3 text-xs font-medium">Django</span>
+          <span class="px-2 py-1 rounded bg-white/3 text-xs font-medium">TensorFlow</span>
+          <span class="px-2 py-1 rounded bg-white/3 text-xs font-medium">MongoDB</span>
+          <span class="px-2 py-1 rounded bg-white/3 text-xs font-medium">AWS</span>
+        </div>
+
+        <!-- more items hidden by default -->
+        <div id="more-skills" class="mt-4 hidden text-sm text-gray-300">
+          <div class="flex flex-wrap gap-2">
+            <span class="pill">Computer Vision</span>
+            <span class="pill">YOLO</span>
+            <span class="pill">MediaPipe</span>
+            <span class="pill">SQL</span>
+            <span class="pill">REST API</span>
+            <span class="pill">Git / GitHub</span>
+            <span class="pill">AWS EC2</span>
+            <span class="pill">Figma</span>
+            <span class="pill">Docker</span>
+          </div>
+        </div>
+
+        <!-- controls -->
+        <div class="mt-5 flex items-center gap-2">
+          <button id="toggle-skills" class="btn-sm" style="padding:8px 10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:#fff;font-weight:600">View All</button>
+          <button id="pause-marquee" class="btn-sm" aria-pressed="false" style="padding:8px 10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--neon-cyan);font-weight:700">Pause</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+
+
+  <script>
+
+    // Toggle expand/collapse of the "more skills" panel
+    (function() {
+      const toggle = document.getElementById('toggle-skills');
+      const more = document.getElementById('more-skills');
+      const pauseBtn = document.getElementById('pause-marquee');
+      const marquee = document.getElementById('marquee');
+      const marqueeOverlay = document.getElementById('marquee-overlay');
+
+      let expanded = false;
+      let paused = false;
+
+      toggle.addEventListener('click', () => {
+        expanded = !expanded;
+        more.style.display = expanded ? 'block' : 'none';
+        toggle.textContent = expanded ? 'Hide' : 'View All';
+        // scroll to reveal on small screens
+        if (expanded) more.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      // Pause / resume marquee
+      pauseBtn.addEventListener('click', () => {
+        paused = !paused;
+        if (paused) {
+          marquee.style.animationPlayState = 'paused';
+          pauseBtn.textContent = 'Resume';
+          pauseBtn.setAttribute('aria-pressed', 'true');
+        } else {
+          marquee.style.animationPlayState = 'running';
+          pauseBtn.textContent = 'Pause';
+          pauseBtn.setAttribute('aria-pressed', 'false');
+        }
+      });
+
+      // Also pause marquee while hovering over the static panel to help reading
+      marqueeOverlay.addEventListener('mouseenter', () => {
+        marquee.style.animationPlayState = 'paused';
+      });
+      marqueeOverlay.addEventListener('mouseleave', () => {
+        if (!paused) marquee.style.animationPlayState = 'running';
+      });
+
+      // ensure marquee duplicates content width if needed (defensive)
+      // if the marquee content isn't long enough, duplicate it to ensure continuous scroll
+      (function ensureDuplicate() {
+        try {
+          const el = marquee;
+          const childrenWidth = Array.from(el.children).reduce((s, c) => s + c.offsetWidth + parseFloat(getComputedStyle(c).marginRight || 0), 0);
+          if (childrenWidth < el.parentElement.offsetWidth * 2) {
+            // append a clone of current children once (keeps animation seamless)
+            const clone = el.innerHTML;
+            el.insertAdjacentHTML('beforeend', clone);
+          }
+        } catch(e){}
+      })();
+    })();
+    // show hero chat after initial hero animation
+window.addEventListener('load', () => {
+  // small delay so the hero text pre-anim finishes
+  setTimeout(() => {
+    const hero = document.getElementById('hero-chat');
+
+    
+    if (hero) hero.classList.add('enter');
+  }, 60);
+});
+  </script>
+</section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="h-screen flex flex-col justify-center items-center text-center px-4 relative z-10">
+        <p class="text-[#00ff9d] font-mono mb-6">/// TRANSMISSION_END</p>
+        <h2 class="text-5xl md:text-8xl font-bold mb-12 hover-trigger" data-hover="CONTACT">
+            LET'S <span class="text-outline hover:text-white transition-colors">BUILD</span> THE <br> FUTURE
+        </h2>
+
+        <div class="flex flex-col md:flex-row gap-8 mb-16">
+            <a href="https://mail.google.com/mail/u/0/#inbox?compose=GTvVlcSMVkvSnscHjWPZNJRLwvBgRbMZjPFxMFgTSVljRsvpXPGRcmzgcLTXpXRGbMftGXzjpNcJF" class="hover-trigger btn-glow border border-white px-8 py-4 rounded-full text-lg font-bold">
+                <i class="fas fa-envelope mr-2"></i> SEND EMAIL
+                
+            </a>
+            <a onclick="copyEmail()"
+   class="hover-trigger btn-glow border border-white px-8 py-4 rounded-full text-lg font-bold flex items-center gap-2 cursor-pointer">
+    <i class="fas fa-copy"></i>
+    COPY EMAIL
+</a> 
+            <a href="www.linkedin.com/in/saikrishivgar-s-8a572a31a" target="_blank" class="hover-trigger btn-glow border border-[#0077b5] text-[#0077b5] px-8 py-4 rounded-full text-lg font-bold">
+            <i class="fab fa-linkedin mr-2"></i> LINKEDIN
+            </a>
+   
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-12 text-left font-mono text-xs text-gray-500 max-w-4xl w-full border-t border-gray-800 pt-12">
+            <div>
+                <strong class="text-white block mb-2">PHONE</strong>
+                +91 7305402412
+            </div>
+            <div>
+                <strong class="text-white block mb-2">SOCIALS</strong>
+                <a href="https://github.com/SAIKRISHIVGARS " class="hover:text-[#00ff9d]">GitHub</a><br>
+                <a href="www.linkedin.com/in/saikrishivgar-s-8a572a31a" class="hover:text-[#00ff9d]">LinkedIn</a>
+            </div>
+            <div>
+                <strong class="text-white block mb-2">STATUS</strong>
+                <span class="flex items-center gap-2">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                    ONLINE
+                </span>
+            </div>
+            <div>
+                <strong class="text-white block mb-2">VERSION</strong>
+                2024.1.0 (BETA)
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-8 text-center text-gray-800 text-xs font-mono relative z-10">
+        DESIGNED BY SAI KRISHIVGARS S. © 2025
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // --- 1. PRELOADER ANIMATION ---
+        const tl = gsap.timeline();
+        
+        tl.to(".loader-progress", {
+            width: "100%",
+            duration: 0.5,
+            ease: "power2.inOut"
+        })
+        .to(".loader-bar", {
+            opacity: 0,
+            duration: 0.5
+        })
+        .to("#preloader", {
+            height: "0%",
+            duration: 0.5,
+            ease: "expo.inOut"
+        })
+        .from(".reveal-text", {
+            y: 50,
+            opacity: 0,
+            stagger: 0.1,
+            duration: 1,
+            ease: "power4.out"
+        }, "-=0.5");
+
+        // --- 2. CUSTOM CURSOR LOGIC ---
+        const cursor = document.getElementById('cursor');
+        const hoverTriggers = document.querySelectorAll('.hover-trigger');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        hoverTriggers.forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                cursor.classList.add('hovered');
+            });
+            link.addEventListener('mouseleave', () => {
+                cursor.classList.remove('hovered');
+            });
+        });
+
+        // --- 3. THREE.JS PARTICLE TUNNEL ---
+        const scene = new THREE.Scene();
+        // Fog for depth
+        scene.fog = new THREE.FogExp2(0x000000, 0.002);
+        
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('webgl-container').appendChild(renderer.domElement);
+
+// Create Starfield / Tunnel
+// Initialize particle geometry and positions safely
+const geometry = new THREE.BufferGeometry();
+const particlesCount = 3000;
+const posArray = new Float32Array(particlesCount * 3);
+
+// Fill positions using index arithmetic (one iteration per particle)
+for (let i = 0; i < particlesCount; i++) {
+    const stride = i * 3;
+    posArray[stride]     = (Math.random() - 0.5) * 50;  // X
+    posArray[stride + 1] = (Math.random() - 0.5) * 50;  // Y
+    posArray[stride + 2] = -Math.random() * 100;        // Z depth (negatives so particles sit in front)
+}
+
+geometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+// Material with Cyber colors
+        const material = new THREE.PointsMaterial({
+            size: 0.1,
+            color: 0x00ff9d,
+            transparent: true,
+            opacity: 0.8,
+            blending: THREE.AdditiveBlending
+        });
+
+        const particlesMesh = new THREE.Points(geometry, material);
+        scene.add(particlesMesh);
+
+        camera.position.z = 5;
+
+        // Interaction Variables
+        let mouseX = 0;
+        let mouseY = 0;
+
+        document.addEventListener('mousemove', (event) => {
+            mouseX = event.clientX / window.innerWidth - 0.5;
+            mouseY = event.clientY / window.innerHeight - 0.5;
+        });
+
+        // Animate Loop
+        const clock = new THREE.Clock();
+
+        function animate() {
+            const elapsedTime = clock.getElapsedTime();
+
+            // Rotate entire tunnel slightly
+            particlesMesh.rotation.y = mouseY * 0.5;
+            particlesMesh.rotation.x = mouseX * 0.5;
+
+            // Move through the tunnel
+            particlesMesh.position.z = (elapsedTime * 2) % 20;
+
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // Responsive resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // --- 4. GSAP SCROLL ANIMATIONS ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Animate Project Cards on Scroll
+        gsap.utils.toArray('.project-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top bottom-=100",
+                    toggleActions: "play none none reverse"
+                },
+                y: 50,
+                opacity: 0,
+                duration: 0.8,
+                delay: i * 0.1
+            });
+        });
+
+        // Infinite Marquee Animation
+        gsap.to(".animate-marquee", {
+            xPercent: -50,
+            ease: "none",
+            duration: 20,
+            repeat: -1
+        });
+        function copyEmail() {
+            const email = "saikrishivgars.aiml2024@citchennai.net";
+            navigator.clipboard.writeText(email).then(() => {
+                alert("Email copied: " + email);
+    });
+}
+
+
+    </script>
+   
+</body>
+</html>

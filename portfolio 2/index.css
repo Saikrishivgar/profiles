@@ -1,0 +1,511 @@
+        :root {
+    --bg-color: #030303;
+    --neon-green: #00ff9d;
+    --text-color: #ffffff;
+    --accent: #00ff9d;
+    --accent-secondary: #7000ff;
+}
+
+/* BODY must be transparent so Three.js animation shows */
+body, html {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent;   /* ← FIXED */
+    color: var(--text-color);
+    font-family: 'Space Grotesk', sans-serif;
+    cursor: none;
+}
+
+/* Animated gradient layer BEHIND content but ABOVE Three.js */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -0.5;
+    pointer-events: none;
+
+    /* Subtle green tint, almost transparent */
+    background: linear-gradient(
+        45deg,
+        rgba(0, 255, 157, 0.03),  /* light neon tint */
+        rgba(0, 0, 0, 0.9),       /* deep black */
+        rgba(0, 255, 157, 0.02)
+    );
+
+    background-size: 300% 300%;
+    animation: gradientShift 20s ease infinite;
+    mix-blend-mode: screen; /* makes it glow, not cover */
+}
+
+@keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- ABOUT band separator lines (top + bottom full-bleed) --- */
+/* ===== ABOUT band: clear translucent band + visible separators ===== */
+#about {
+  position: relative !important;
+  background: rgba(0,0,0,0.56) !important; /* translucent black */
+  -webkit-backdrop-filter: blur(6px) !important;
+  backdrop-filter: blur(6px) !important;
+  border: none !important;
+  overflow: visible !important; /* allow pseudo elements to be visible */
+  z-index: 10; /* keep section content above the base webgl, below page UI */
+}
+
+/* top + bottom separators — made thicker and brighter so they are obvious */
+#about::before,
+#about::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;                         /* thicker so visible */
+  background: rgba(255,255,255,0.18);  /* stronger white */
+  pointer-events: none;
+  z-index: 60;                         /* above section background and stars, below nav */
+  box-shadow:
+    0 0 18px rgba(255,255,255,0.04) inset,
+    0 6px 30px rgba(0,0,0,0.45);       /* subtle depth */
+  transform: translateZ(0);            /* rAF hint */
+}
+
+/* exact placement */
+#about::before { top: 0; }
+#about::after  { bottom: 0; }
+
+/* optional neon accent: make separators glow faintly on hover (or when user prefers) */
+#about:hover::before,
+#about:hover::after {
+  background: rgb(245, 245, 245);
+  box-shadow: 0 0 28px rgba(0,255,157,0.06);
+}
+
+/* stronger on large screens */
+@media (min-width: 1024px) {
+  #about::before, #about::after {
+    height: 2px;
+    background: rgb(255, 255, 255);
+    box-shadow: 0 0 22px rgba(255,255,255,0.06) inset;
+  }
+}
+#skills {
+  position: relative !important;
+  background: rgba(0,0,0,0.96) !important;   /* keep black band intact */
+  -webkit-backdrop-filter: blur(4px) !important;
+  backdrop-filter: blur(4px) !important;
+  overflow: visible !important;
+  z-index: 10;
+}
+
+/* top + bottom separators for skills */
+#skills::before,
+#skills::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;                        /* visible thickness */
+  background: rgba(250, 247, 247, 0.321); /* subtle but visible */
+  pointer-events: none;
+  z-index: 60;                        /* above the black band and stars */
+  box-shadow:
+    0 0 18px rgba(255,255,255,0.03) inset,
+    0 6px 30px rgba(0,0,0,0.45);
+  transform: translateZ(0);
+}
+
+/* exact placement */
+#skills::before { top: 0; }
+#skills::after  { bottom: 0; }
+
+/* hover/active subtle glow */
+#skills:hover::before,
+#skills:hover::after {
+  background: rgb(254, 253, 253);
+  box-shadow: 0 0 26px rgba(0,255,157,0.05);
+}
+
+/* fallback for narrow screens: slightly reduce opacity so it doesn't scream */
+@media (max-width: 840px) {
+  #skills::before, #skills::after {
+    background: rgba(255,255,255,0.12);
+    height: 1px;
+  }
+}
+
+/* Optional helper: apply the same separators to any band you want by adding class "band-sep" */
+.band-sep {
+  position: relative;
+  overflow: visible;
+}
+.band-sep::before, .band-sep::after {
+  content:"";
+  position:absolute; left:0; right:0; height:2px;
+  background: rgba(255,255,255,0.14); z-index:60; pointer-events:none;
+  box-shadow: 0 0 12px rgba(255,255,255,0.03) inset;
+}
+.band-sep::before { top:0 } .band-sep::after { bottom:0 }
+    
+        h1, h2, h3, h4 {
+            font-family: 'Syne', sans-serif;
+        }
+
+        /* --- CUSTOM CURSOR --- */
+        #cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+            mix-blend-mode: difference;
+        }
+
+        #cursor.hovered {
+            width: 50px;
+            height: 50px;
+            background-color: var(--text-color);
+            border-color: transparent;
+            mix-blend-mode: exclusion;
+        }
+
+        /* --- PRELOADER --- */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        .loader-text {
+            font-family: 'Courier New', monospace;
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 2px;
+            background: #333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loader-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: var(--accent);
+        }
+
+        /* --- CANVAS --- */
+        #webgl-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        /* --- SECTIONS --- */
+        .section-padding {
+            padding: 100px 5%;
+        }
+
+        /* Hero Glitch Effect */
+        .glitch {
+            position: relative;
+        }
+        
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+        }
+        
+        .glitch::before {
+            left: 2px;
+            text-shadow: -1px 0 red;
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-1 1s infinite linear alternate-reverse;
+        }
+        
+        .glitch::after {
+            left: -2px;
+            text-shadow: -1px 0 blue;
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim-2 1s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim-1 {
+            0% { clip: rect(20px, 9999px, 15px, 0); }
+            20% { clip: rect(60px, 9999px, 70px, 0); }
+            40% { clip: rect(20px, 9999px, 80px, 0); }
+            60% { clip: rect(10px, 9999px, 40px, 0); }
+            80% { clip: rect(50px, 9999px, 20px, 0); }
+            100% { clip: rect(30px, 9999px, 90px, 0); }
+        }
+
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(25px, 9999px, 90px, 0); }
+            20% { clip: rect(80px, 9999px, 10px, 0); }
+            40% { clip: rect(10px, 9999px, 50px, 0); }
+            60% { clip: rect(40px, 9999px, 20px, 0); }
+            80% { clip: rect(90px, 9999px, 60px, 0); }
+            100% { clip: rect(15px, 9999px, 70px, 0); }
+        }
+
+        /* Project Cards */
+        .project-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-10px);
+        }
+
+        .project-card:hover .project-icon {
+            color: var(--accent);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .tech-tag {
+            background: rgba(0, 255, 157, 0.1);
+            color: var(--accent);
+            border: 1px solid rgba(0, 255, 157, 0.3);
+        }
+
+        /* Social Links */
+        .social-link {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .social-link:hover::after {
+            width: 100%;
+        }
+
+        /* Button Glow */
+        .btn-glow {
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            transition: color 0.4s;
+        }
+
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            z-index: -1;
+            transition: left 0.4s ease;
+        }
+
+        .btn-glow:hover {
+            color: black;
+        }
+        .btn-glow:hover::before {
+            left: 0;
+        }
+
+        /* Scroll Bar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        /* Utilities */
+        .text-outline {
+            -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+            color: transparent;
+            transition: 0.3s;
+        }
+        .text-outline:hover {
+            -webkit-text-stroke: 1px var(--accent);
+            color: transparent;
+        }
+/* === HERO CHAT PANEL (add to head style) === */
+/* === HERO CHAT (replace previous hero-chat/chat-card/bubble styles) === */
+/* ====== HERO CHAT on the RIGHT ====== */
+/* replace your previous #hero-chat / chat-card::before rules with this */
+
+/* 1) Make hero section the positioning parent */
+/* ----- HERO CHAT: polished entrance + subtle motion ----- */
+
+/* parent should be position: relative (hero section) */
+section.h-screen.hero-relative { position: relative; }
+
+/* ===== HERO CHAT: Right-side, medium size, anchored to hero ===== */
+
+/* make hero the positioning context (add .hero-relative to your hero section) */
+.hero-relative { position: relative; }
+
+/* panel, ABSOLUTE so it stays inside hero and disappears on scroll */
+#hero-chat {
+  position: absolute;         /* important: not fixed */
+  right: 7%;                  /* distance from right edge of hero */
+  top: 50%;                   /* vertically align near the middle of the big name */
+  width: 450px;               /* medium size */
+  max-width: 32vw;            /* responsive cap */
+  z-index: 40;                /* above hero content but below UI if needed */
+  opacity: 0;
+  transform: translateY(-6%) scale(.995);
+  transition: transform .45s cubic-bezier(.2,.9,.2,1), opacity .45s ease;
+  pointer-events: auto;
+  display: block;
+  filter: drop-shadow(0 18px 40px rgba(0,0,0,0.55));
+}
+
+/* visible state (JS adds .enter) */
+#hero-chat.enter {
+  opacity: 1;
+  transform: translateY(-50%) scale(1) translateZ(0);
+  animation: heroChatFloat 10s ease-in-out infinite 0.6s;
+}
+
+/* subtle, very gentle float (long duration = subtle) */
+@keyframes heroChatFloat {
+  0%   { transform: translateY(-50%) translateX(0) scale(1); }
+  50%  { transform: translateY(-49.4%) translateX(0) scale(1.001); }
+  100% { transform: translateY(-50%) translateX(0) scale(1); }
+}
+
+/* card visuals */
+.chat-card {
+  padding: 14px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(10,10,10,0.86), rgba(18,18,18,0.66));
+  border: 1px solid rgba(255,255,255,0.04);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 18px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+  color: #eafef0;
+  max-height: 60vh;
+  overflow: hidden;
+  display:flex;
+  flex-direction:column;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+/* micro-lift on hover */
+#hero-chat:hover .chat-card,
+.chat-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 80px rgba(0,0,0,0.72), inset 0 1px 0 rgba(255,255,255,0.03);
+}
+
+/* header and small avatar */
+.chat-meta { display:flex; gap:10px; align-items:center; margin-bottom:8px; }
+.chat-meta img { width:44px; height:44px; border-radius:999px; object-fit:cover; border:1px solid rgba(255,255,255,0.06); }
+
+/* scrollable body with small scrollbar */
+.chat-body { overflow:auto; display:flex; flex-direction:column; gap:12px; padding-right:6px; padding-bottom:6px; }
+.chat-body::-webkit-scrollbar { width:7px; }
+.chat-body::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  border-radius:8px;
+  border:2px solid rgba(0,0,0,0.35);
+}
+
+/* bubble styles */
+.bubble { padding:12px 14px; border-radius:12px; font-size:14px; line-height:1.42; }
+.from-me { background: linear-gradient(180deg, rgba(0,255,157,0.06), rgba(0,255,157,0.03)); border:1px solid rgba(0,255,157,0.12); color:#dfffe7; }
+.from-them { background: rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); color:rgba(255,255,255,0.92); }
+
+/* footer controls */
+.chat-footer { display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:12px; color:rgba(255,255,255,0.45); }
+.small-btn { padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:transparent; cursor:pointer; }
+
+/* responsive: reduce size on smaller screens, hide on phones */
+@media (max-width:1280px) {
+  #hero-chat { right: 4.2%; top: 38%; width: 300px; max-width: 36vw; }
+}
+@media (max-width:1024px) {
+  #hero-chat { right: 3.5%; top: 42%; width: 280px; max-width: 44vw; }
+}
+@media (max-width:720px) {
+  #hero-chat { display:none !important; } /* keep mobile clean */
+}
+
+/* respect reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  #hero-chat, .chat-card { transition: none !important; animation: none !important; transform: translateY(-50%) !important; opacity: 1 !important; }
+  .chat-body { scroll-behavior: auto !important; }
+}
+  /* marquee animation */
+    @keyframes marqueeAnim {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); } /* assuming duplicated content */
+    }
+
+    /* small helper classes used above */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+    .pill{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.02);color:#dbe9ff}
+    .btn-sm{cursor:pointer}
+    /* hover to slightly lighten visible tags */
+    .pill:hover{background:rgba(255,255,255,0.06)}
+    /* responsive: stack on small screens */
+    @media (max-width: 840px) {
+      .wrap > div { flex-direction: column; align-items: stretch; gap: 18px; }
+      aside.w-80 { width:100%; min-width:0; }
+      #marquee { animation-duration: 18s; font-size: 28px; }
+    }
+     @keyframes movedown {
+            0% { top: -100%; }
+            100% { top: 100%; }
+        }
+        .animate-movedown {
+            animation: movedown 2s infinite linear;
+        }
